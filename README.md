@@ -1,5 +1,5 @@
 # 🎮 Portal Técnico em Multimídia & Jogos
-### SESI Fernandópolis • Reformulação Visual & Portfólio Digital
+### SESI SENAI • Reformulação Visual & Portfólio Digital
 
 Este projeto é a reformulação completa do antigo Google Sites do **Curso Técnico em Multimídia & Jogos** (`https://sites.google.com/view/tcnicoemmultimdia-jogos/tecnico-multimidia`), concebido com uma **identidade visual autêntica de Estúdio Criativo, Audiovisual e Gamedev**.
 
@@ -13,8 +13,8 @@ Este projeto é a reformulação completa do antigo Google Sites do **Curso Téc
 | **Gamificação (16 Grupos)** | Blocos de texto simples e repetitivos sem destaque | **Showcase Interativo com Busca em Tempo Real**, filtros por categoria (Gamedev, Gamificação, Multimídia, Social), tags de tecnologia e modal de detalhes |
 | **Vídeos & Produções** | Iframes padrão do YouTube soltos pela página | **Grade cinematográfica** com thumbnails em alta resolução e **Player Modal Integrado** (assista sem sair da página) |
 | **Feira de Games** | Páginas separadas estáticas (2024, 2025, 2026) | **Central Unificada com Abas Interativas**, contagem regressiva ao vivo para a **Feira de Games 2026** e cobertura completa em vídeo da II Feira (28/11/2025) |
-| **Festival ECOFILMES** | Texto disperso | Destaque especial para a produção premiada *"A Beira do Abismo"* (Festival ECOFILMES Fernandópolis 2025) |
-| **Docência & Instituição** | Menções em texto corrido | Seção dedicada aos professores **Rafael Scalfi** e **Heber Roberto**, e ao **SESI Fernandópolis** |
+| **Festival ECOFILMES** | Texto disperso | Destaque especial para a produção premiada *"A Beira do Abismo"* (Festival ECOFILMES 2025) |
+| **Docência & Instituição** | Menções em texto corrido | Seção dedicada aos professores **Rafael Scalfi** e **Heber Roberto**, e ao **SESI SENAI** |
 | **Performance & Responsividade** | Dependência de scripts pesados do Google | **100% Responsivo**, leve, ultra-rápido em smartphones, tablets e desktops |
 
 ---

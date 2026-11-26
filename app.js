@@ -311,11 +311,11 @@ const AUDIOVISUAL_VIDEOS = [
   {
     id: "i7eyj9WIakg",
     title: "A Beira do Abismo",
-    subtitle: "Festival de Vídeos ECOFILMES - Fernandópolis 2025",
+    subtitle: "Festival de Vídeos ECOFILMES 2025",
     category: "Festival & Cinema",
     duration: "Curta-metragem",
     tag: "Premiado / Mostra",
-    description: "Produção audiovisual selecionada para o Festival ECOFILMES Fernandópolis 2025, abordando questões ambientais e consciência ecológica com linguagem cinematográfica de alto impacto."
+    description: "Produção audiovisual selecionada para o Festival ECOFILMES 2025, abordando questões ambientais e consciência ecológica com linguagem cinematográfica de alto impacto."
   },
   {
     id: "sCy3qr0oe6A",
@@ -323,7 +323,7 @@ const AUDIOVISUAL_VIDEOS = [
     subtitle: "Vídeo Institucional & Produção dos Alunos",
     category: "Institucional",
     duration: "Institucional",
-    tag: "SESI Fernandópolis",
+    tag: "SESI SENAI",
     description: "Apresentação da unidade SESI, estrutura pedagógica e vivência dos alunos do curso técnico em multimídia nos laboratórios práticos."
   },
   {
@@ -1099,7 +1099,7 @@ function openProjectModal(id) {
           <span class="block text-slate-400">Supervisão Pedagógica:</span>
           <span class="font-semibold text-slate-200">Prof. Heber Roberto & Prof. Rafael Scalfi</span>
         </div>
-        <span class="px-3 py-1 rounded bg-slate-800 text-slate-300 font-mono">SESI Fernandópolis</span>
+        <span class="px-3 py-1 rounded bg-slate-800 text-slate-300 font-mono">SESI SENAI</span>
       </div>
     </div>
   `;
