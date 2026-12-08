@@ -180,7 +180,7 @@
                 </svg>
               </button>
               <button type="button" onclick="openMenuModal()" class="px-4 py-3.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-200 text-xs font-bold flex items-center gap-2 transition-all">
-                <span>Ver Roteiro dos 9 Capítulos</span>
+                <span>Ver Roteiro dos 10 Capítulos</span>
               </button>
             </div>
           </div>
@@ -1088,6 +1088,95 @@
       </div>
     </section>
 
+    <!-- ========================================================== -->
+    <!-- TELA 10 — ACESSO DIRETO VIA QR CODE -->
+    <!-- ========================================================== -->
+    <section class="slide" data-slide="9" aria-label="Capítulo 10: QR Code de acesso à apresentação">
+      <div class="slide-inner">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+          <!-- Coluna Esquerda: Chamada & Link -->
+          <div class="lg:col-span-6 space-y-5 stagger-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-cyan-950/80 border border-cyan-400/40 text-cyan-300 text-xs font-bold uppercase tracking-wider">
+                Capítulo 10 • Acesso Interativo
+              </span>
+              <span class="text-xs font-mono text-slate-400">SESI SENAI • Técnico em Multimídia</span>
+            </div>
+
+            <h2 class="text-4xl sm:text-5xl font-extrabold font-heading text-white leading-[1.08]">
+              Explore esta apresentação <span class="text-gradient-main">no seu celular</span>
+            </h2>
+
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
+              Escaneie o QR Code ao lado para revisitar os três anos da <strong class="text-white">Feira de Games</strong>, navegar pelo comparativo das edições, assistir aos vídeos de bastidores e explorar as <strong class="text-cyan-300">1.668 fotografias oficiais</strong>.
+            </p>
+
+            <!-- Endereço clicável + Copiar Link -->
+            <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3 border border-cyan-500/30">
+              <div class="text-[11px] font-bold uppercase tracking-widest text-slate-400">Endereço direto da apresentação</div>
+              <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+                <a
+                  href="https://rafascalfi.github.io/tecnico-multimidia/apresentacao-feira/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-slate-800 text-cyan-300 hover:text-cyan-200 font-mono text-xs sm:text-sm break-all transition-colors"
+                >
+                  https://rafascalfi.github.io/tecnico-multimidia/apresentacao-feira/
+                </a>
+                <button
+                  id="copy-link-btn"
+                  type="button"
+                  onclick="copyPresentationLink()"
+                  class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white text-xs font-bold shrink-0 flex items-center justify-center gap-1.5 shadow-md shadow-cyan-600/25 transition-all"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                  </svg>
+                  <span id="copy-link-label">Copiar link</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Botões úteis -->
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button type="button" onclick="goToSlide(0)" class="px-5 py-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs sm:text-sm font-bold flex items-center gap-2 transition-all">
+                <span>Voltar ao Início</span>
+              </button>
+              <a href="../index.html#feira" class="px-5 py-3 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-800 text-cyan-300 hover:text-cyan-200 text-xs sm:text-sm font-bold flex items-center gap-2 transition-all">
+                <span>Portal Técnico em Multimídia</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: QR Code Vetorial de Alto Contraste para Projetor -->
+          <div class="lg:col-span-6 flex justify-center stagger-2">
+            <div class="glass-card-strong rounded-[32px] p-6 sm:p-8 border border-cyan-400/35 shadow-2xl flex flex-col items-center text-center max-w-md w-full">
+              <div class="bg-white p-6 sm:p-7 rounded-3xl shadow-xl border-4 border-white w-full max-w-[330px] aspect-square flex items-center justify-center">
+                <img
+                  src="qrcode-apresentacao.svg"
+                  alt="QR Code para acessar a apresentação Três Anos de Feira de Multimídia"
+                  class="w-full h-full object-contain"
+                />
+              </div>
+              <div class="mt-5 space-y-1">
+                <div class="inline-flex items-center gap-2 text-sm font-heading font-bold text-white">
+                  <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                  </svg>
+                  <span>Aponte a câmera do celular</span>
+                </div>
+                <p class="text-xs text-slate-400">
+                  Acesso direto ao site interativo • Feira de Games 2024–2026
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- BARRA INFERIOR DE NAVEGAÇÃO -->
@@ -1105,7 +1194,7 @@
       <div id="chapter-dots" class="flex items-center gap-1.5">
         <!-- Renderizado pelo app.js -->
       </div>
-      <span id="slide-counter" class="text-xs font-mono font-bold text-slate-300 min-w-[46px] text-center">01 / 09</span>
+      <span id="slide-counter" class="text-xs font-mono font-bold text-slate-300 min-w-[52px] text-center">01 / 10</span>
     </div>
 
     <!-- Atalhos rápidos + Botão Próximo -->
@@ -1163,8 +1252,8 @@
         <!-- Renderizado pelo app.js -->
       </div>
       <div class="px-6 py-3.5 border-t border-slate-800 bg-slate-900/60 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
-        <span>Atalhos: teclas <span class="kbd">1</span>–<span class="kbd">9</span> para saltar direto • <span class="kbd">F</span> tela cheia • <span class="kbd">G</span> acervo</span>
-        <span class="font-mono text-cyan-300 font-bold">Roteiro base: 18 min + Tela Extra</span>
+        <span>Atalhos: teclas <span class="kbd">1</span>–<span class="kbd">9</span> e <span class="kbd">0</span> (Tela 10) • <span class="kbd">F</span> tela cheia • <span class="kbd">G</span> acervo</span>
+        <span class="font-mono text-cyan-300 font-bold">Roteiro base: 18 min + Telas Extras</span>
       </div>
     </div>
   </div>

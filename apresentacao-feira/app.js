@@ -81,6 +81,15 @@ const CHAPTERS = [
     focus: "Montagem dos estandes e registros em vídeo",
     color: "amber",
     notes: "Tela independente com o making-of real da Feira: estudantes construindo a estrutura dos estandes, fixando banners e lonas, passagem de som no palco e a energia do evento em 6 vídeos originais e 16 fotografias."
+  },
+  {
+    num: "10",
+    shortTitle: "QR Code de Acesso",
+    headerTitle: "10 • QR Code — Acesso Direto à Apresentação",
+    duration: "Extra",
+    focus: "Compartilhamento interativo pelo celular",
+    color: "cyan",
+    notes: "Deixe esta tela aberta no projetor ao final da reunião para que professores e equipe pedagógica possam apontar a câmera do celular e levar a apresentação completa, os vídeos e todas as 1.668 fotografias com eles."
   }
 ];
 
@@ -289,8 +298,8 @@ function initPresentation() {
   setupTouchSwipe();
   setupModalBackdrops();
 
-  // Ler hash inicial (#capitulo-01 .. #capitulo-09)
-  const hashMatch = window.location.hash.match(/capitulo-0?([1-9])/i);
+  // Ler hash inicial (#capitulo-01 .. #capitulo-10)
+  const hashMatch = window.location.hash.match(/capitulo-0?(10|[1-9])/i);
   const startIdx = hashMatch ? parseInt(hashMatch[1], 10) - 1 : 0;
   goToSlide(startIdx, true);
 }
@@ -341,7 +350,7 @@ function goToSlide(index, skipHash = false) {
   if (progressBar) progressBar.style.width = `${((index + 1) / total) * 100}%`;
 
   const counterEl = document.getElementById("slide-counter");
-  if (counterEl) counterEl.textContent = `${chapter.num} / 0${total}`;
+  if (counterEl) counterEl.textContent = `${chapter.num} / ${String(total).padStart(2, "0")}`;
 
   // Botões Anterior / Próximo
   const prevBtn = document.getElementById("prev-slide-btn");
@@ -998,6 +1007,8 @@ function setupKeyboard() {
       goToSlide(CHAPTERS.length - 1);
     } else if (e.key >= "1" && e.key <= "9") {
       goToSlide(parseInt(e.key, 10) - 1);
+    } else if (e.key === "0") {
+      goToSlide(9);
     } else if (e.key.toLowerCase() === "f") {
       toggleFullscreen();
     } else if (e.key.toLowerCase() === "m") {
@@ -1172,6 +1183,38 @@ function openExtraLightbox(index) {
   openLightboxWith(EXTRA_PHOTOS, index);
 }
 
+// Copiar link da apresentação (Tela 10)
+function copyPresentationLink() {
+  const url = "https://rafascalfi.github.io/tecnico-multimidia/apresentacao-feira/";
+  const label = document.getElementById("copy-link-label");
+
+  const markCopied = () => {
+    if (!label) return;
+    label.textContent = "Link copiado!";
+    setTimeout(() => {
+      label.textContent = "Copiar link";
+    }, 2400);
+  };
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(markCopied).catch(() => fallbackCopy(url, markCopied));
+  } else {
+    fallbackCopy(url, markCopied);
+  }
+}
+
+function fallbackCopy(text, onDone) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand("copy"); } catch (_) {}
+  document.body.removeChild(ta);
+  if (onDone) onDone();
+}
+
 // Exposição global para handlers inline
 window.goToSlide = goToSlide;
 window.openMenuModal = openMenuModal;
@@ -1191,6 +1234,7 @@ window.openSceneLightbox = openSceneLightbox;
 window.openArchiveLightbox = openArchiveLightbox;
 window.openExtraLightbox = openExtraLightbox;
 window.selectExtraVideo = selectExtraVideo;
+window.copyPresentationLink = copyPresentationLink;
 window.nextLightbox = nextLightbox;
 window.prevLightbox = prevLightbox;
 window.closeLightbox = closeLightbox;
