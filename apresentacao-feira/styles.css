@@ -1,0 +1,265 @@
+/* Apresentação Interativa — Três Anos de Feira de Multimídia (SESI SENAI) */
+
+:root {
+  --bg-base: #060912;
+  --bg-surface: rgba(15, 23, 42, 0.72);
+  --bg-elevated: rgba(17, 25, 45, 0.9);
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-accent: rgba(56, 189, 248, 0.35);
+  --accent-cyan: #22d3ee;
+  --accent-purple: #a78bfa;
+  --accent-emerald: #34d399;
+  --accent-amber: #fbbf24;
+  --font-heading: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background-color: var(--bg-base);
+  color: #f1f5f9;
+  font-family: var(--font-body);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-heading);
+}
+
+/* Fundo institucional tecnológico */
+.presentation-bg {
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -15%, rgba(99, 102, 241, 0.22), transparent 65%),
+    radial-gradient(ellipse 60% 40% at 92% 95%, rgba(6, 182, 212, 0.14), transparent 60%),
+    radial-gradient(ellipse 50% 35% at 5% 80%, rgba(139, 92, 246, 0.12), transparent 60%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+/* Superfícies glass refinadas para projetor (alto contraste) */
+.glass-card {
+  background: var(--bg-surface);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.7);
+}
+
+.glass-card-strong {
+  background: var(--bg-elevated);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.78);
+}
+
+.text-gradient-main {
+  background: linear-gradient(125deg, #ffffff 0%, #38bdf8 48%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(125deg, #fde68a 0%, #fbbf24 50%, #fb923c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Palco de slides */
+.slide-stage {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 116px);
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(28px, 0, 0) scale(0.99);
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+              visibility 0.42s;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 20px 28px 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.slide.slide-prev {
+  transform: translate3d(-28px, 0, 0) scale(0.99);
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+  z-index: 2;
+}
+
+.slide-inner {
+  width: 100%;
+  max-width: 1360px;
+  margin: auto;
+}
+
+/* Custom scrollbar discreta dentro de slides e modais */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.4);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.45);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.65);
+}
+
+/* Fotos interativas */
+.photo-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  background: #0b1120;
+  cursor: pointer;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.28s ease,
+              box-shadow 0.28s ease;
+}
+
+.photo-tile:hover {
+  transform: translateY(-3px);
+  border-color: rgba(34, 211, 238, 0.55);
+  box-shadow: 0 18px 34px -14px rgba(6, 182, 212, 0.35);
+}
+
+.photo-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.photo-tile:hover img {
+  transform: scale(1.05);
+}
+
+.photo-caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 24px 12px 10px;
+  background: linear-gradient(to top, rgba(3, 7, 18, 0.92) 0%, rgba(3, 7, 18, 0.45) 60%, transparent 100%);
+  color: #f8fafc;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+/* Indicadores de progresso na barra inferior */
+.chapter-dot {
+  height: 8px;
+  width: 24px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.26);
+  transition: all 0.28s ease;
+  cursor: pointer;
+}
+
+.chapter-dot:hover {
+  background: rgba(148, 163, 184, 0.55);
+}
+
+.chapter-dot.active {
+  width: 44px;
+  background: linear-gradient(90deg, #22d3ee, #8b5cf6);
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.55);
+}
+
+.chapter-dot.visited {
+  background: rgba(56, 189, 248, 0.45);
+}
+
+/* Abas do comparador de cenas */
+.scene-tab-btn {
+  transition: all 0.22s ease;
+}
+
+.scene-tab-btn.active {
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.25), rgba(139, 92, 246, 0.32));
+  border-color: rgba(34, 211, 238, 0.6);
+  color: #ffffff;
+  box-shadow: 0 0 20px -6px rgba(34, 211, 238, 0.45);
+}
+
+/* Barras de gráfico animadas */
+.chart-bar-fill {
+  transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1), height 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Keycap visual */
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: #cbd5e1;
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 6px;
+}
+
+/* Animação suave para entradas nos slides */
+.slide.active .stagger-1 { animation: fadeUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both; }
+.slide.active .stagger-2 { animation: fadeUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
+.slide.active .stagger-3 { animation: fadeUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.20s both; }
+.slide.active .stagger-4 { animation: fadeUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both; }
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Modo responsivo para telas menores */
+@media (max-width: 768px) {
+  .slide-stage {
+    height: calc(100vh - 124px);
+  }
+  .slide {
+    padding: 14px 14px 24px;
+  }
+  .chapter-dot {
+    width: 14px;
+  }
+  .chapter-dot.active {
+    width: 26px;
+  }
+}

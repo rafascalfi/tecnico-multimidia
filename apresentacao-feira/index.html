@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Três Anos de Feira de Multimídia • Apresentação Pedagógica | SESI SENAI</title>
+  <meta name="description" content="Apresentação interativa sobre resultados pedagógicos, evolução dos projetos e protagonismo estudantil nas três edições da Feira de Games do Técnico em Multimídia — SESI SENAI (2024, 2025 e 2026).">
+
+  <!-- Google Fonts (mesma identidade do portal) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Space Grotesk', 'system-ui', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="presentation-bg text-slate-100 select-none">
+
+  <!-- BARRA SUPERIOR FIXA -->
+  <header class="h-[60px] px-4 sm:px-6 border-b border-slate-800/80 bg-[#060912]/85 backdrop-blur-xl flex items-center justify-between relative z-30">
+    <!-- Progresso fino no topo absoluto -->
+    <div class="absolute top-0 left-0 right-0 h-[2.5px] bg-slate-900">
+      <div id="top-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 via-indigo-400 to-purple-400 transition-all duration-500" style="width: 12.5%;"></div>
+    </div>
+
+    <!-- Identidade institucional + capítulo atual -->
+    <div class="flex items-center gap-3 min-w-0">
+      <a href="../index.html#feira" title="Voltar ao Portal Técnico em Multimídia" class="w-9 h-9 rounded-xl bg-gradient-to-tr from-purple-600 via-indigo-600 to-cyan-400 p-[1.5px] shrink-0 group">
+        <div class="w-full h-full rounded-[10px] bg-[#080c17] flex items-center justify-center">
+          <svg class="w-4 h-4 text-cyan-400 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+        </div>
+      </a>
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-cyan-400">
+          <span>SESI SENAI</span>
+          <span class="text-slate-600">•</span>
+          <span class="text-slate-300 truncate hidden sm:inline">Técnico em Multimídia</span>
+        </div>
+        <div id="header-chapter-title" class="text-xs sm:text-sm font-semibold text-white truncate font-heading">
+          01 • Abertura — Três anos de conquistas
+        </div>
+      </div>
+    </div>
+
+    <!-- Controles centrais e direitos -->
+    <div class="flex items-center gap-2">
+      <!-- Indicador de tempo do capítulo + Cronômetro da reunião (18 min) -->
+      <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs">
+        <span class="text-slate-400">Capítulo:</span>
+        <span id="chapter-duration-badge" class="font-bold text-cyan-300 font-mono">1,5 min</span>
+        <span class="h-3.5 w-px bg-slate-700 mx-0.5"></span>
+        <button id="timer-toggle-btn" type="button" title="Iniciar/pausar cronômetro de 18 minutos" class="flex items-center gap-1.5 text-slate-200 hover:text-cyan-300 transition-colors font-mono font-semibold">
+          <svg id="timer-icon-play" class="w-3.5 h-3.5 text-emerald-400" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+          <svg id="timer-icon-pause" class="w-3.5 h-3.5 text-amber-400 hidden" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+          </svg>
+          <span id="meeting-timer-display">00:00</span>
+          <span class="text-slate-500">/ 18:00</span>
+        </button>
+        <button id="timer-reset-btn" type="button" title="Zerar cronômetro" class="text-slate-500 hover:text-slate-200 transition-colors ml-0.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Notas de fala (atalho N) -->
+      <button id="notes-toggle-btn" type="button" title="Notas de apoio da fala (Tecla N)" class="px-2.5 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-purple-500/40 text-xs font-semibold text-slate-300 hover:text-white flex items-center gap-1.5 transition-all">
+        <svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+        </svg>
+        <span class="hidden lg:inline">Notas</span>
+      </button>
+
+      <!-- Galerias originais (atalho G) -->
+      <button id="open-archive-btn" type="button" title="Abrir acervo completo de fotos das 3 edições (Tecla G)" class="px-2.5 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-cyan-500/40 text-xs font-semibold text-slate-300 hover:text-white flex items-center gap-1.5 transition-all">
+        <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        <span class="hidden sm:inline">Acervo</span>
+        <span class="hidden xl:inline text-[10px] font-mono px-1.5 py-0.5 rounded bg-cyan-950/80 text-cyan-300 border border-cyan-500/30">1.668</span>
+      </button>
+
+      <!-- Menu de capítulos (atalho M) -->
+      <button id="menu-toggle-btn" type="button" title="Menu de capítulos (Tecla M)" class="px-2.5 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 hover:border-cyan-500/40 text-xs font-semibold text-slate-300 hover:text-white flex items-center gap-1.5 transition-all">
+        <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h10" />
+        </svg>
+        <span class="hidden sm:inline">Capítulos</span>
+      </button>
+
+      <!-- Tela cheia (atalho F) -->
+      <button id="fullscreen-btn" type="button" title="Alternar Tela Cheia (Tecla F)" class="p-2 rounded-xl bg-gradient-to-r from-purple-600/80 to-cyan-600/80 hover:from-purple-500 hover:to-cyan-500 text-white border border-cyan-400/30 shadow-md shadow-purple-600/20 transition-all">
+        <svg id="fs-enter-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+        </svg>
+        <svg id="fs-exit-icon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 9V4.5M9 9H4.5M9 9L3.75 3.75M15 9h4.5M15 9V4.5M15 9l5.25-5.25M9 15H4.5M9 15v4.5M9 15l-5.25 5.25M15 15h4.5M15 15v4.5m0-4.5l5.25 5.25" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- PALCO PRINCIPAL DOS 8 CAPÍTULOS -->
+  <main id="slide-stage" class="slide-stage">
+
+    <!-- ========================================================== -->
+    <!-- TELA 01 — ABERTURA (1,5 MIN) -->
+    <!-- ========================================================== -->
+    <section class="slide active" data-slide="0" aria-label="Capítulo 01: Abertura">
+      <div class="slide-inner">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+
+          <!-- Coluna Esquerda: Headline & Contexto -->
+          <div class="lg:col-span-6 space-y-5 stagger-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/70 border border-cyan-500/40 text-cyan-300 text-xs font-bold uppercase tracking-wider">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                Capítulo 01 • Abertura • 1,5 min
+              </span>
+              <span class="px-3 py-1 rounded-full bg-slate-900/90 border border-slate-700/80 text-slate-300 text-xs font-semibold">
+                Reunião Pedagógica • 18 min
+              </span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl xl:text-[54px] font-extrabold font-heading leading-[1.06] tracking-tight text-white">
+              TRÊS ANOS.<br>
+              MUITAS IDEIAS.<br>
+              <span class="text-gradient-main">UMA GRANDE EVOLUÇÃO.</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
+              A trajetória da <strong class="text-white">Feira de Games do Técnico em Multimídia — SESI SENAI</strong>: resultados pedagógicos, amadurecimento dos projetos e protagonismo estudantil entre <span class="text-cyan-300 font-semibold">2024</span>, <span class="text-purple-300 font-semibold">2025</span> e <span class="text-emerald-300 font-semibold">2026</span>.
+            </p>
+
+            <!-- 3 Pilares rápidos -->
+            <div class="grid grid-cols-3 gap-3 pt-1">
+              <div class="glass-card rounded-2xl p-3.5 border-l-2 border-l-purple-400">
+                <div class="text-xl sm:text-2xl font-extrabold font-heading text-purple-300">2024</div>
+                <div class="text-xs font-bold text-white mt-0.5">I Feira</div>
+                <div class="text-[11px] text-slate-400">Estreia & protótipos</div>
+              </div>
+              <div class="glass-card rounded-2xl p-3.5 border-l-2 border-l-cyan-400">
+                <div class="text-xl sm:text-2xl font-extrabold font-heading text-cyan-300">2025</div>
+                <div class="text-xs font-bold text-white mt-0.5">II Feira</div>
+                <div class="text-[11px] text-slate-400">Consolidação autoral</div>
+              </div>
+              <div class="glass-card rounded-2xl p-3.5 border-l-2 border-l-emerald-400">
+                <div class="text-xl sm:text-2xl font-extrabold font-heading text-emerald-300">2026</div>
+                <div class="text-xs font-bold text-white mt-0.5">III Feira</div>
+                <div class="text-[11px] text-slate-400">Expansão & maturidade</div>
+              </div>
+            </div>
+
+            <!-- Botões de ação -->
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button type="button" onclick="goToSlide(1)" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-indigo-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-white text-sm font-bold shadow-lg shadow-indigo-600/30 flex items-center gap-2.5 transition-all">
+                <span>Iniciar Trajetória</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </button>
+              <button type="button" onclick="openMenuModal()" class="px-4 py-3.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-slate-200 text-xs font-bold flex items-center gap-2 transition-all">
+                <span>Ver Roteiro dos 9 Capítulos</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Mosaico Fotográfico Autêntico (2024 → 2025 → 2026) -->
+          <div class="lg:col-span-6 space-y-3 stagger-2">
+            <!-- Foto Hero Principal (2026 Panorama) -->
+            <div class="photo-tile aspect-[16/9]" onclick="openCuratedLightbox('opening', 0)">
+              <img src="../assets/feira-2026/camera-3/foto_064.jpg" alt="III Feira de Games 2026 — Arena e público na quadra SESI SENAI">
+              <div class="absolute top-3 left-3 flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur border border-emerald-400/40 text-emerald-300 text-[11px] font-bold">
+                  Registros Originais • 2024–2026
+                </span>
+              </div>
+              <div class="photo-caption flex items-center justify-between gap-3">
+                <div>
+                  <div class="font-bold text-white text-sm">Da primeira mesa de protótipos às arenas completas de playtest</div>
+                  <div class="text-slate-300 text-xs">1.668 fotografias oficiais documentando três edições no portal do curso</div>
+                </div>
+                <span class="shrink-0 px-2.5 py-1 rounded-lg bg-white/10 text-[11px] font-semibold backdrop-blur">Ampliar</span>
+              </div>
+            </div>
+
+            <!-- Triptych Evolutivo -->
+            <div class="grid grid-cols-3 gap-3">
+              <div class="photo-tile aspect-[4/3]" onclick="openCuratedLightbox('opening', 1)">
+                <img src="../assets/feira-2024/foto_011.jpg" alt="I Feira de Games 2024">
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-purple-950/90 border border-purple-400/40 text-purple-200 text-[10px] font-bold">2024 • I Feira</span>
+                <div class="photo-caption text-[11px]">Estreia pública</div>
+              </div>
+              <div class="photo-tile aspect-[4/3]" onclick="openCuratedLightbox('opening', 2)">
+                <img src="../assets/feira-2025/foto_001.jpg" alt="II Feira de Games 2025">
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-cyan-950/90 border border-cyan-400/40 text-cyan-200 text-[10px] font-bold">2025 • II Feira</span>
+                <div class="photo-caption text-[11px]">Estandes autorais</div>
+              </div>
+              <div class="photo-tile aspect-[4/3]" onclick="openCuratedLightbox('opening', 3)">
+                <img src="../assets/feira-2026/camera-2/foto_005.jpg" alt="III Feira de Games 2026">
+                <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-emerald-950/90 border border-emerald-400/40 text-emerald-200 text-[10px] font-bold">2026 • III Feira</span>
+                <div class="photo-caption text-[11px]">Expansão e maturidade</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- TELA 02 — I FEIRA 2024 (2 MIN) -->
+    <!-- ========================================================== -->
+    <section class="slide" data-slide="1" aria-label="Capítulo 02: I Feira — 2024">
+      <div class="slide-inner space-y-5">
+        <!-- Cabeçalho do capítulo -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 stagger-1">
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="px-3 py-1 rounded-full bg-purple-950/80 border border-purple-500/40 text-purple-300 text-xs font-bold uppercase tracking-wider">
+                Capítulo 02 • 2 min
+              </span>
+              <span class="text-xs font-mono text-slate-400">1ª Edição • Marco Inicial</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-white">
+              2024: <span class="text-purple-400">onde tudo começou</span>
+            </h2>
+          </div>
+          <button type="button" onclick="openArchiveModal('2024')" class="self-start md:self-auto px-4 py-2.5 rounded-xl bg-purple-600/20 hover:bg-purple-600/35 border border-purple-400/40 text-purple-200 text-xs font-bold flex items-center gap-2 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            Explorar Galeria Oficial 2024 (152 fotos)
+          </button>
+        </div>
+
+        <!-- Corpo principal -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Esquerda: Marcos + Mensagem Central -->
+          <div class="lg:col-span-5 flex flex-col justify-between gap-4 stagger-2">
+            <div class="glass-card rounded-3xl p-6 space-y-4">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 class="text-lg font-bold font-heading text-white">I Feira de Games — 2024</h3>
+                <span class="px-2.5 py-1 rounded-lg bg-purple-500/15 border border-purple-500/30 text-purple-300 text-xs font-mono font-bold">152 fotos</span>
+              </div>
+
+              <ul class="space-y-3.5 text-sm sm:text-[15px] text-slate-200">
+                <li class="flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-lg bg-purple-500/20 border border-purple-400/40 text-purple-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">01</span>
+                  <span><strong class="text-white">Primeira apresentação pública</strong> dos protótipos desenvolvidos em aula.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-lg bg-purple-500/20 border border-purple-400/40 text-purple-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">02</span>
+                  <span><strong class="text-white">Primeira experiência de exposição</strong> dos jogos fora do laboratório.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-lg bg-purple-500/20 border border-purple-400/40 text-purple-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">03</span>
+                  <span><strong class="text-white">Estudantes apresentando</strong> suas próprias criações com autonomia inicial.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-lg bg-purple-500/20 border border-purple-400/40 text-purple-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">04</span>
+                  <span><strong class="text-white">Participação de famílias e professores</strong> prestigiando a primeira turma.</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Mensagem central -->
+            <div class="glass-card-strong rounded-2xl p-5 border-l-4 border-l-purple-400">
+              <div class="text-[11px] font-bold uppercase tracking-widest text-purple-300 mb-1.5">Mensagem Central</div>
+              <p class="text-base sm:text-lg font-heading font-semibold text-white leading-snug">
+                “O primeiro passo para transformar aprendizagem em experiência real.”
+              </p>
+            </div>
+          </div>
+
+          <!-- Direita: Fotos autênticas da I Feira 2024 -->
+          <div class="lg:col-span-7 grid grid-cols-2 gap-3.5 stagger-3">
+            <div class="photo-tile col-span-2 aspect-[16/8.5]" onclick="openCuratedLightbox('y2024', 0)">
+              <img src="../assets/feira-2024/foto_011.jpg" alt="I Feira de Games 2024 — Espaço inicial na quadra">
+              <div class="photo-caption flex items-center justify-between">
+                <span><strong>Estreia na quadra:</strong> primeiras estações de demonstração com notebooks</span>
+                <span class="text-[10px] font-mono text-purple-300">2024</span>
+              </div>
+            </div>
+            <div class="photo-tile aspect-[16/10]" onclick="openCuratedLightbox('y2024', 1)">
+              <img src="../assets/feira-2024/foto_037.jpg" alt="I Feira de Games 2024 — Protótipos e cartazes">
+              <div class="photo-caption">Primeira exposição de protótipos e painéis</div>
+            </div>
+            <div class="photo-tile aspect-[16/10]" onclick="openCuratedLightbox('y2024', 2)">
+              <img src="../assets/feira-2024/foto_058.jpg" alt="I Feira de Games 2024 — Alunos apresentando para docentes e gestão">
+              <div class="photo-caption">Estudantes apresentando para gestão e docentes</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- TELA 03 — II FEIRA 2025 (2 MIN) -->
+    <!-- ========================================================== -->
+    <section class="slide" data-slide="2" aria-label="Capítulo 03: II Feira — 2025">
+      <div class="slide-inner space-y-5">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 stagger-1">
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="px-3 py-1 rounded-full bg-cyan-950/80 border border-cyan-500/40 text-cyan-300 text-xs font-bold uppercase tracking-wider">
+                Capítulo 03 • 2 min
+              </span>
+              <span class="text-xs font-mono text-slate-400">2ª Edição • 28/11/2025</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-white">
+              2025: <span class="text-cyan-400">a consolidação</span>
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button type="button" onclick="openVideos2025Modal()" class="px-4 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-cyan-400/50 text-slate-200 text-xs font-bold flex items-center gap-2 transition-all">
+              <svg class="w-4 h-4 text-cyan-400" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              Cobertura em Vídeo (5 vídeos)
+            </button>
+            <button type="button" onclick="openArchiveModal('2025')" class="px-4 py-2.5 rounded-xl bg-cyan-600/20 hover:bg-cyan-600/35 border border-cyan-400/40 text-cyan-200 text-xs font-bold flex items-center gap-2 transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              Galeria Oficial 2025 (133 fotos)
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Esquerda -->
+          <div class="lg:col-span-5 flex flex-col justify-between gap-4 stagger-2">
+            <div class="glass-card rounded-3xl p-6 space-y-4">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 class="text-lg font-bold font-heading text-white">II Feira de Games — 2025</h3>
+                <span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-mono font-bold">133 fotos + 5 vídeos</span>
+              </div>
+
+              <ul class="space-y-3.5 text-sm sm:text-[15px] text-slate-200">
+                <li class="flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">01</span>
+                  <span><strong class="text-white">Jogos autorais</strong> com marca própria: <em>Brinqueduque, Georush, Rudá</em> e <em>Word Guessing</em>.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">02</span>
+                  <span><strong class="text-white">Estandes organizados pelos estudantes</strong> com ambientação temática completa.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">03</span>
+                  <span><strong class="text-white">Experimentação dos jogos</strong> por estudantes visitantes, professores e comunidade.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-lg bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">04</span>
+                  <span><strong class="text-white">Cobertura audiovisual do evento</strong> com entrevistas, registros e apresentações musicais.</span>
+                </li>
+              </ul>
+
+              <!-- Chips dos jogos autorais -->
+              <div class="pt-2 flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-cyan-500/30 text-cyan-200 text-xs font-semibold">Brinqueduque</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-cyan-500/30 text-cyan-200 text-xs font-semibold">Georush</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-cyan-500/30 text-cyan-200 text-xs font-semibold">Rudá</span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-cyan-500/30 text-cyan-200 text-xs font-semibold">Word Guessing</span>
+              </div>
+            </div>
+
+            <div class="glass-card-strong rounded-2xl p-5 border-l-4 border-l-cyan-400">
+              <div class="text-[11px] font-bold uppercase tracking-widest text-cyan-300 mb-1.5">Mensagem Central</div>
+              <p class="text-base sm:text-lg font-heading font-semibold text-white leading-snug">
+                “Os projetos ganham identidade, organização e visibilidade.”
+              </p>
+            </div>
+          </div>
+
+          <!-- Direita: Fotos autênticas da II Feira 2025 -->
+          <div class="lg:col-span-7 grid grid-cols-2 gap-3.5 stagger-3">
+            <div class="photo-tile col-span-2 aspect-[16/8.5]" onclick="openCuratedLightbox('y2025', 0)">
+              <img src="../assets/feira-2025/foto_001.jpg" alt="II Feira de Games 2025 — Estande Word Guessing">
+              <div class="photo-caption flex items-center justify-between">
+                <span><strong>Word Guessing:</strong> estande cenográfico organizado pelos próprios estudantes</span>
+                <span class="text-[10px] font-mono text-cyan-300">2025</span>
+              </div>
+            </div>
+            <div class="photo-tile aspect-[16/10]" onclick="openCuratedLightbox('y2025', 1)">
+              <img src="../assets/feira-2025/foto_028.jpg" alt="II Feira de Games 2025 — Estande Georush">
+              <div class="photo-caption">Estande Georush — identidade visual autoral</div>
+            </div>
+            <div class="photo-tile aspect-[16/10]" onclick="openCuratedLightbox('y2025', 2)">
+              <img src="../assets/feira-2025/foto_092.jpg" alt="II Feira de Games 2025 — Estande Rudá">
+              <div class="photo-caption">Estande Rudá — ambientação e cultura</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- TELA 04 — III FEIRA 2026 (3 MIN) -->
+    <!-- ========================================================== -->
+    <section class="slide" data-slide="3" aria-label="Capítulo 04: III Feira — 2026">
+      <div class="slide-inner space-y-5">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 stagger-1">
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-300 text-xs font-bold uppercase tracking-wider">
+                Capítulo 04 • 3 min
+              </span>
+              <span class="text-xs font-mono text-slate-400">3ª Edição • 03/12/2026 • 8 Álbuns</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-white">
+              2026: <span class="text-emerald-400">expansão e maturidade</span>
+            </h2>
+          </div>
+
+          <button type="button" onclick="openArchiveModal('2026')" class="self-start md:self-auto px-4 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-400/40 text-emerald-200 text-xs font-bold flex items-center gap-2 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            Explorar Galeria Oficial 2026 (1.383 fotos)
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Esquerda -->
+          <div class="lg:col-span-5 flex flex-col justify-between gap-4 stagger-2">
+            <div class="glass-card rounded-3xl p-6 space-y-4">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 class="text-lg font-bold font-heading text-white">III Feira de Games — 2026</h3>
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-mono font-bold">1.383 fotos</span>
+              </div>
+
+              <ul class="space-y-3 text-sm sm:text-[15px] text-slate-200">
+                <li class="flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">01</span>
+                  <span><strong class="text-white">Jogos completos</strong> desenvolvidos pelas turmas (GameMaker HTML5 e Unity 3D).</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">02</span>
+                  <span><strong class="text-white">Arenas de playtest</strong> equipadas com estandes temáticos e headsets.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">03</span>
+                  <span><strong class="text-white">Campeonatos e apresentações ao vivo</strong> integrando tecnologia e palco cultural.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">04</span>
+                  <span><strong class="text-white">Participação ampliada</strong> de estudantes, famílias, escolas e comunidade.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-6 h-6 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">05</span>
+                  <span><strong class="text-white">Cobertura fotográfica ampliada</strong> com Álbum Principal e 7 câmeras dedicadas.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="glass-card-strong rounded-2xl p-5 border-l-4 border-l-emerald-400">
+              <div class="text-[11px] font-bold uppercase tracking-widest text-emerald-300 mb-1.5">Mensagem Central</div>
+              <p class="text-base sm:text-lg font-heading font-semibold text-white leading-snug">
+                “Os estudantes deixam de apenas apresentar protótipos e passam a demonstrar experiências completas.”
+              </p>
+            </div>
+          </div>
+
+          <!-- Direita: Grid de 6 fotos marcantes de 2026 -->
+          <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3 stagger-3">
+            <div class="photo-tile col-span-2 aspect-[16/9]" onclick="openCuratedLightbox('y2026', 0)">
+              <img src="../assets/feira-2026/camera-2/foto_005.jpg" alt="III Feira 2026 — Estande Linha Ômega">
+              <div class="photo-caption"><strong>Estande Linha Ômega:</strong> cenografia completa e equipe em operação</div>
+            </div>
+            <div class="photo-tile aspect-[4/3] sm:aspect-auto" onclick="openCuratedLightbox('y2026', 1)">
+              <img src="../assets/feira-2026/camera-1/foto_017.jpg" alt="III Feira 2026 — Missão EPI">
+              <div class="photo-caption">Estande Missão EPI</div>
+            </div>
+            <div class="photo-tile aspect-[16/10]" onclick="openCuratedLightbox('y2026', 2)">
+              <img src="../assets/feira-2026/camera-3/foto_039.jpg" alt="III Feira 2026 — Arena SafeLift">
+              <div class="photo-caption">Arena SafeLift com público</div>
+            </div>
+            <div class="photo-tile aspect-[16/10]" onclick="openCuratedLightbox('y2026', 3)">
+              <img src="../assets/feira-2026/camera-1/foto_033.jpg" alt="III Feira 2026 — Jogo completo 3D">
+              <div class="photo-caption">Jogos completos 2D e 3D</div>
+            </div>
+            <div class="photo-tile aspect-[16/10]" onclick="openCuratedLightbox('y2026', 4)">
+              <img src="../assets/feira-2026/camera-1/foto_055.jpg" alt="III Feira 2026 — Apresentações ao vivo">
+              <div class="photo-caption">Palco e apresentações ao vivo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- TELA 05 — COMPARATIVO DAS EDIÇÕES (3 MIN) -->
+    <!-- ========================================================== -->
+    <section class="slide" data-slide="4" aria-label="Capítulo 05: Comparativo das edições">
+      <div class="slide-inner space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 stagger-1">
+          <div>
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="px-3 py-1 rounded-full bg-indigo-950/80 border border-indigo-400/40 text-indigo-300 text-xs font-bold uppercase tracking-wider">
+                Capítulo 05 • 3 min
+              </span>
+              <span class="text-xs font-mono text-slate-400">Resultados & Evolução Visual</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold font-heading text-white">
+              Três edições, <span class="text-gradient-main">uma evolução</span>
+            </h2>
+          </div>
+
+          <!-- Alternador principal da Tela 05: Indicadores/Gráficos vs Comparativo Visual (5 Cenas) -->
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex p-1 rounded-xl bg-slate-900/95 border border-slate-800">
+              <button type="button" data-comp-view="visual" class="comp-view-btn active px-3.5 py-2 rounded-lg text-xs font-bold transition-all bg-gradient-to-r from-cyan-600/80 to-indigo-600/80 text-white">
+                Comparativo Visual (5 Cenas)
+              </button>
+              <button type="button" data-comp-view="data" class="comp-view-btn px-3.5 py-2 rounded-lg text-xs font-bold transition-all text-slate-400 hover:text-white">
+                Indicadores & Gráficos
+              </button>
+            </div>
+            <button type="button" onclick="openMetricsModal()" class="px-3.5 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-amber-400/50 text-amber-200 text-xs font-semibold flex items-center gap-1.5 transition-all" title="Ver quadro de indicadores complementares sugeridos para registro institucional">
+              <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span>Dados para Relatório</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SUB-VISÃO A: COMPARATIVO VISUAL DE 5 CENAS EQUIVALENTES (2024 x 2025 x 2026) -->
+        <div id="comp-view-visual" class="space-y-4 stagger-2">
+          <!-- Abas das 5 cenas equivalentes -->
+          <div id="scene-tabs" class="flex flex-wrap gap-2">
+            <!-- Preenchido pelo app.js -->
+          </div>
+
+          <!-- 3 fotos lado a lado da cena selecionada -->
+          <div id="scene-comparison-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Preenchido pelo app.js -->
+          </div>
+
+          <!-- Mini barra de síntese quantitativa comprovada logo abaixo -->
+          <div class="glass-card rounded-2xl px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <div class="flex flex-wrap items-center gap-4">
+              <span class="font-bold text-slate-300">Acervo publicado:</span>
+              <span><strong class="text-purple-300 font-mono">2024:</strong> 152 fotos <span class="text-slate-400">(Protótipos)</span></span>
+              <span><strong class="text-cyan-300 font-mono">2025:</strong> 133 fotos <span class="text-slate-400">(Projetos autorais)</span></span>
+              <span><strong class="text-emerald-300 font-mono">2026:</strong> 1.383 fotos <span class="text-slate-400">(Jogos completos)</span></span>
+            </div>
+            <button type="button" onclick="switchCompView('data')" class="text-cyan-300 hover:text-cyan-200 font-bold whitespace-nowrap inline-flex items-center gap-1">
+              Ver tabela e gráficos
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- SUB-VISÃO B: TABELA OFICIAL + GRÁFICO INTERATIVO -->
+        <div id="comp-view-data" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch stagger-2">
+          <!-- Tabela comparativa oficial -->
+          <div class="lg:col-span-6 glass-card rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold font-heading text-white">Quadro Comparativo Comprovado</h3>
+                <span class="text-[11px] font-mono text-slate-400">Dados do Portal Oficial</span>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="border-b border-slate-700/80 text-xs uppercase tracking-wider text-slate-400">
+                      <th class="py-3 pr-3">Indicador</th>
+                      <th class="py-3 px-3 text-purple-300">2024</th>
+                      <th class="py-3 px-3 text-cyan-300">2025</th>
+                      <th class="py-3 pl-3 text-emerald-300">2026</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-800/80">
+                    <tr class="hover:bg-slate-800/30">
+                      <td class="py-3.5 pr-3 font-semibold text-slate-300">Edição</td>
+                      <td class="py-3.5 px-3 font-heading font-bold text-white">I</td>
+                      <td class="py-3.5 px-3 font-heading font-bold text-white">II</td>
+                      <td class="py-3.5 pl-3 font-heading font-bold text-white">III</td>
+                    </tr>
+                    <tr class="hover:bg-slate-800/30">
+                      <td class="py-3.5 pr-3 font-semibold text-slate-300">Fotografias*</td>
+                      <td class="py-3.5 px-3 font-mono font-bold text-purple-300">152</td>
+                      <td class="py-3.5 px-3 font-mono font-bold text-cyan-300">133</td>
+                      <td class="py-3.5 pl-3 font-mono font-bold text-emerald-300">1.383</td>
+                    </tr>
+                    <tr class="hover:bg-slate-800/30">
+                      <td class="py-3.5 pr-3 font-semibold text-slate-300">Característica</td>
+                      <td class="py-3.5 px-3 text-slate-200">Estreia</td>
+                      <td class="py-3.5 px-3 text-slate-200">Consolidação</td>
+                      <td class="py-3.5 pl-3 text-emerald-200 font-semibold">Expansão</td>
+                    </tr>
+                    <tr class="hover:bg-slate-800/30">
+                      <td class="py-3.5 pr-3 font-semibold text-slate-300">Jogos</td>
+                      <td class="py-3.5 px-3 text-slate-200">Protótipos</td>
+                      <td class="py-3.5 px-3 text-slate-200">Projetos autorais</td>
+                      <td class="py-3.5 pl-3 text-emerald-200 font-semibold">Jogos completos</td>
+                    </tr>
+                    <tr class="hover:bg-slate-800/30">
+                      <td class="py-3.5 pr-3 font-semibold text-slate-300">Cobertura</td>
+                      <td class="py-3.5 px-3 text-xs text-slate-300">Galeria única</td>
+                      <td class="py-3.5 px-3 text-xs text-slate-300">Galeria + 5 vídeos</td>
+                      <td class="py-3.5 pl-3 text-xs text-emerald-200">Álbum principal + 7 câmeras</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="mt-4 p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-slate-400 leading-relaxed">
+              <strong class="text-slate-200">*Nota metodológica:</strong> Os quantitativos de fotografias correspondem exclusivamente aos registros publicados nas galerias oficiais de cada edição no portal — não representam a quantidade de participantes ou de projetos.
+            </div>
+          </div>
+
+          <!-- Gráfico Visual Interativo -->
+          <div class="lg:col-span-6 glass-card rounded-3xl p-6 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="text-lg font-bold font-heading text-white">Crescimento do Registro & Cobertura</h3>
+                  <p class="text-xs text-slate-400">Volume de registros publicados por edição (total acumulado: 1.668 fotos)</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs font-bold font-mono">
+                  9,1× vs 2024
+                </span>
+              </div>
+
+              <!-- Gráfico de barras horizontais interativas -->
+              <div class="space-y-4 mt-5">
+                <div class="space-y-1.5 cursor-pointer group" onclick="openArchiveModal('2024')">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-bold text-purple-300 group-hover:underline">I Feira • 2024 (Estreia — Protótipos)</span>
+                    <span class="font-mono font-bold text-white">152 fotos</span>
+                  </div>
+                  <div class="h-8 w-full rounded-xl bg-slate-900/90 border border-slate-800 overflow-hidden p-1">
+                    <div class="chart-bar-fill h-full rounded-lg bg-gradient-to-r from-purple-600 to-purple-400 flex items-center justify-end pr-2 text-[11px] font-bold text-white" data-target-width="11%" style="width: 11%;">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="space-y-1.5 cursor-pointer group" onclick="openArchiveModal('2025')">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-bold text-cyan-300 group-hover:underline">II Feira • 2025 (Consolidação — Projetos autorais + 5 vídeos)</span>
+                    <span class="font-mono font-bold text-white">133 fotos</span>
+                  </div>
+                  <div class="h-8 w-full rounded-xl bg-slate-900/90 border border-slate-800 overflow-hidden p-1">
+                    <div class="chart-bar-fill h-full rounded-lg bg-gradient-to-r from-cyan-600 to-sky-400 flex items-center justify-end pr-2 text-[11px] font-bold text-white" data-target-width="9.6%" style="width: 9.6%;">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="space-y-1.5 cursor-pointer group" onclick="openArchiveModal('2026')">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-bold text-emerald-300 group-hover:underline">III Feira • 2026 (Expansão — Jogos completos • 8 álbuns)</span>
+                    <span class="font-mono font-bold text-white">1.383 fotos</span>
+                  </div>
+                  <div class="h-8 w-full rounded-xl bg-slate-900/90 border border-slate-800 overflow-hidden p-1">
+                    <div class="chart-bar-fill h-full rounded-lg bg-gradient-to-r from-emerald-600 via-teal-400 to-cyan-400 flex items-center justify-end pr-3 text-[11px] font-bold text-slate-950" data-target-width="100%" style="width: 100%;">
+                      82,9% do acervo histórico
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Linha evolutiva de maturidade pedagógica -->
+            <div class="pt-4 border-t border-slate-800">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">Salto de Maturidade dos Projetos</div>
+              <div class="grid grid-cols-3 gap-2.5 text-center">
+                <div class="p-3 rounded-xl bg-purple-950/35 border border-purple-500/25">
+                  <div class="text-xs font-bold text-purple-300">2024</div>
+                  <div class="text-xs font-semibold text-white mt-0.5">Protótipos</div>
+                  <div class="text-[11px] text-slate-400">Validação inicial</div>
+                </div>
+                <div class="p-3 rounded-xl bg-cyan-950/35 border border-cyan-500/25">
+                  <div class="text-xs font-bold text-cyan-300">2025</div>
+                  <div class="text-xs font-semibold text-white mt-0.5">Projetos Autorais</div>
+                  <div class="text-[11px] text-slate-400">Identidade & estandes</div>
+                </div>
+                <div class="p-3 rounded-xl bg-emerald-950/35 border border-emerald-500/25">
+                  <div class="text-xs font-bold text-emerald-300">2026</div>
+                  <div class="text-xs font-semibold text-white mt-0.5">Jogos Completos</div>
+                  <div class="text-[11px] text-slate-400">Arenas & engines 2D/3D</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- TELA 06 — APRENDIZAGENS (2,5 MIN) -->
+    <!-- ========================================================== -->
+    <section class="slide" data-slide="5" aria-label="Capítulo 06: Aprendizagens">
+      <div class="slide-inner space-y-5">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 stagger-1">
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="px-3 py-1 rounded-full bg-purple-950/80 border border-purple-400/40 text-purple-300 text-xs font-bold uppercase tracking-wider">
+                Capítulo 06 • 2,5 min
+              </span>
+              <span class="text-xs font-mono text-slate-400">Competências Técnicas & Socioemocionais</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold font-heading text-white">
+              O que os alunos <span class="text-gradient-main">desenvolveram?</span>
+            </h2>
+          </div>
+          <p class="text-sm text-slate-300 max-w-md">
+            Mais do que construir jogos, cada entrega mobiliza competências técnicas e socioemocionais essenciais à formação profissional.
+          </p>
+        </div>
+
+        <!-- 4 Cards de Competências com fotos autênticas -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 stagger-2">
+          <!-- 1. Design e criatividade -->
+          <article class="glass-card rounded-2xl overflow-hidden flex flex-col border-t-2 border-t-pink-400">
+            <div class="photo-tile rounded-none border-0 aspect-[16/10]" onclick="openCuratedLightbox('skills', 0)">
+              <img src="../assets/feira-2026/camera-2/foto_013.jpg" alt="Design e criatividade — identidade visual do estande UsinaTech">
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-slate-950/80 text-pink-300 border border-pink-400/40 text-[10px] font-bold uppercase">Técnica</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <h3 class="text-lg font-bold font-heading text-white mb-1.5">Design e criatividade</h3>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  Identidade visual, interfaces, ambientação de estandes e criação de personagens autorais.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-pink-300">
+                <span class="px-2 py-0.5 rounded bg-pink-950/60 border border-pink-500/25">UI/UX</span>
+                <span class="px-2 py-0.5 rounded bg-pink-950/60 border border-pink-500/25">Direção de Arte</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. Programação -->
+          <article class="glass-card rounded-2xl overflow-hidden flex flex-col border-t-2 border-t-cyan-400">
+            <div class="photo-tile rounded-none border-0 aspect-[16/10]" onclick="openCuratedLightbox('skills', 1)">
+              <img src="../assets/feira-2026/camera-2/foto_021.jpg" alt="Programação — lógica e mecânicas em execução">
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-slate-950/80 text-cyan-300 border border-cyan-400/40 text-[10px] font-bold uppercase">Técnica</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <h3 class="text-lg font-bold font-heading text-white mb-1.5">Programação</h3>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  Lógica de programação, mecânicas jogáveis, testes e desenvolvimento em engines reais.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-cyan-300">
+                <span class="px-2 py-0.5 rounded bg-cyan-950/60 border border-cyan-500/25">Lógica</span>
+                <span class="px-2 py-0.5 rounded bg-cyan-950/60 border border-cyan-500/25">GameMaker & Unity</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Trabalho em equipe -->
+          <article class="glass-card rounded-2xl overflow-hidden flex flex-col border-t-2 border-t-purple-400">
+            <div class="photo-tile rounded-none border-0 aspect-[16/10]" onclick="openCuratedLightbox('skills', 2)">
+              <img src="../assets/feira-2026/camera-1/foto_004.jpg" alt="Trabalho em equipe — organização e colaboração dos estudantes">
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-slate-950/80 text-purple-300 border border-purple-400/40 text-[10px] font-bold uppercase">Socioemocional</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <h3 class="text-lg font-bold font-heading text-white mb-1.5">Trabalho em equipe</h3>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  Planejamento de etapas, divisão de papéis, gestão de prazos e colaboração contínua.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-purple-300">
+                <span class="px-2 py-0.5 rounded bg-purple-950/60 border border-purple-500/25">Organização</span>
+                <span class="px-2 py-0.5 rounded bg-purple-950/60 border border-purple-500/25">Colaboração</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. Comunicação -->
+          <article class="glass-card rounded-2xl overflow-hidden flex flex-col border-t-2 border-t-emerald-400">
+            <div class="photo-tile rounded-none border-0 aspect-[16/10]" onclick="openCuratedLightbox('skills', 3)">
+              <img src="../assets/feira-2026/camera-3/foto_239.jpg" alt="Comunicação — estudantes apresentando e concedendo entrevista">
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-slate-950/80 text-emerald-300 border border-emerald-400/40 text-[10px] font-bold uppercase">Socioemocional</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <h3 class="text-lg font-bold font-heading text-white mb-1.5">Comunicação</h3>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                  Apresentação em público, argumentação técnica, escuta de feedback e demonstração ao vivo.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-1.5 text-[11px] font-mono text-emerald-300">
+                <span class="px-2 py-0.5 rounded bg-emerald-950/60 border border-emerald-500/25">Oratória</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-950/60 border border-emerald-500/25">Demonstração</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- TELA 07 — IMPACTO PEDAGÓGICO (2,5 MIN) -->
+    <!-- ========================================================== -->
+    <section class="slide" data-slide="6" aria-label="Capítulo 07: Impacto pedagógico">
+      <div class="slide-inner space-y-5">
+        <div class="stagger-1">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="px-3 py-1 rounded-full bg-cyan-950/80 border border-cyan-400/40 text-cyan-300 text-xs font-bold uppercase tracking-wider">
+              Capítulo 07 • 2,5 min
+            </span>
+            <span class="text-xs font-mono text-slate-400">Integração & Protagonismo</span>
+          </div>
+          <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold font-heading text-white leading-tight">
+            A feira é o resultado de um <span class="text-gradient-main">processo de aprendizagem.</span>
+          </h2>
+        </div>
+
+        <!-- 4 Dimensões Pedagógicas -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 stagger-2">
+          <!-- Dimensão 1 -->
+          <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-4 border border-slate-800 hover:border-cyan-500/40 transition-colors">
+            <div class="photo-tile w-28 sm:w-36 aspect-[4/3] shrink-0" onclick="openCuratedLightbox('pedagogy', 0)">
+              <img src="../assets/feira-2026/camera-1/foto_033.jpg" alt="Aprendizagem prática — projeto real em execução">
+            </div>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Dimensão 01</span>
+              <h3 class="text-lg font-bold font-heading text-white mt-0.5 mb-1">Aprendizagem prática</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Aplicação concreta dos conhecimentos técnicos em projetos reais, do conceito ao produto testável.
+              </p>
+            </div>
+          </div>
+
+          <!-- Dimensão 2 -->
+          <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-4 border border-slate-800 hover:border-purple-500/40 transition-colors">
+            <div class="photo-tile w-28 sm:w-36 aspect-[4/3] shrink-0" onclick="openCuratedLightbox('pedagogy', 1)">
+              <img src="../assets/feira-2026/camera-2/foto_052.jpg" alt="Interdisciplinaridade — tecnologia, design e experiência imersiva">
+            </div>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-purple-400">Dimensão 02</span>
+              <h3 class="text-lg font-bold font-heading text-white mt-0.5 mb-1">Interdisciplinaridade</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Integração viva entre tecnologia, design, narrativa, comunicação e criatividade no curso.
+              </p>
+            </div>
+          </div>
+
+          <!-- Dimensão 3 -->
+          <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-4 border border-slate-800 hover:border-emerald-500/40 transition-colors">
+            <div class="photo-tile w-28 sm:w-36 aspect-[4/3] shrink-0" onclick="openCuratedLightbox('pedagogy', 2)">
+              <img src="../assets/feira-2025/foto_074.jpg" alt="Protagonismo estudantil — estudantes conduzindo seu próprio espaço">
+            </div>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Dimensão 03</span>
+              <h3 class="text-lg font-bold font-heading text-white mt-0.5 mb-1">Protagonismo</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Estudantes assumem a autoria e a responsabilidade integral por suas próprias produções e estandes.
+              </p>
+            </div>
+          </div>
+
+          <!-- Dimensão 4 -->
+          <div class="glass-card rounded-2xl p-4 sm:p-5 flex items-center gap-4 border border-slate-800 hover:border-amber-500/40 transition-colors">
+            <div class="photo-tile w-28 sm:w-36 aspect-[4/3] shrink-0" onclick="openCuratedLightbox('pedagogy', 3)">
+              <img src="../assets/feira-2025/foto_083.jpg" alt="Avaliação autêntica — docente testando jogo desenvolvido pelos alunos">
+            </div>
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Dimensão 04</span>
+              <h3 class="text-lg font-bold font-heading text-white mt-0.5 mb-1">Avaliação autêntica</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Demonstração real de competências diante de professores, colegas, famílias e público visitante.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Síntese das 3 mensagens-chave para a equipe pedagógica -->
+        <div class="glass-card-strong rounded-2xl p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-3 gap-4 stagger-3">
+          <div class="flex items-start gap-3">
+            <span class="w-8 h-8 rounded-xl bg-purple-500/20 border border-purple-400/40 text-purple-300 flex items-center justify-center font-heading font-bold text-sm shrink-0">1</span>
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-purple-300">Evolução</div>
+              <p class="text-xs text-slate-300 mt-0.5">A Feira cresceu em complexidade, organização e qualidade de experiência.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="w-8 h-8 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 flex items-center justify-center font-heading font-bold text-sm shrink-0">2</span>
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-cyan-300">Aprendizagem</div>
+              <p class="text-xs text-slate-300 mt-0.5">Os projetos materializam as competências desenvolvidas ao longo do curso.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="w-8 h-8 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center font-heading font-bold text-sm shrink-0">3</span>
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-300">Protagonismo</div>
+              <p class="text-xs text-slate-300 mt-0.5">Os estudantes assumem responsabilidades reais e demonstram o que aprenderam.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- TELA 08 — ENCERRAMENTO (1,5 MIN) -->
+    <!-- ========================================================== -->
+    <section class="slide" data-slide="7" aria-label="Capítulo 08: Encerramento">
+      <div class="slide-inner">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+
+          <!-- Esquerda: Frase de encerramento e agradecimentos -->
+          <div class="lg:col-span-7 space-y-5 stagger-1">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-amber-950/70 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase tracking-wider">
+                Capítulo 08 • Encerramento • 1,5 min
+              </span>
+              <span class="text-xs font-mono text-slate-400">Legado & Próximos Desafios</span>
+            </div>
+
+            <blockquote class="glass-card-strong rounded-3xl p-6 sm:p-8 border-l-4 border-l-cyan-400 relative overflow-hidden">
+              <div class="absolute -right-8 -top-8 text-[120px] leading-none font-heading text-cyan-500/10 pointer-events-none select-none">“</div>
+              <p class="text-xl sm:text-2xl lg:text-[27px] font-heading font-bold text-white leading-snug relative z-10">
+                Não estamos apenas ensinando a criar jogos. Estamos criando oportunidades para que nossos estudantes aprendam a transformar <span class="text-cyan-300">ideias em projetos</span>, <span class="text-purple-300">projetos em experiências</span> e <span class="text-emerald-300">experiências em conhecimento</span>.
+              </p>
+            </blockquote>
+
+            <!-- Agradecimento institucional -->
+            <div class="glass-card rounded-2xl p-5 space-y-3">
+              <div class="text-xs font-bold uppercase tracking-widest text-slate-400">Nosso agradecimento especial</div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3.5 py-1.5 rounded-xl bg-slate-900/90 border border-cyan-500/35 text-cyan-200 text-xs sm:text-sm font-bold">Professores</span>
+                <span class="px-3.5 py-1.5 rounded-xl bg-slate-900/90 border border-purple-500/35 text-purple-200 text-xs sm:text-sm font-bold">Estudantes</span>
+                <span class="px-3.5 py-1.5 rounded-xl bg-slate-900/90 border border-emerald-500/35 text-emerald-200 text-xs sm:text-sm font-bold">Equipe Pedagógica</span>
+                <span class="px-3.5 py-1.5 rounded-xl bg-slate-900/90 border border-indigo-500/35 text-indigo-200 text-xs sm:text-sm font-bold">Gestão Escolar</span>
+                <span class="px-3.5 py-1.5 rounded-xl bg-slate-900/90 border border-amber-500/35 text-amber-200 text-xs sm:text-sm font-bold">Famílias & Comunidade</span>
+              </div>
+              <p class="text-xs text-slate-400 pt-1">
+                Curso Técnico em Multimídia & Jogos • SESI SENAI • Supervisão: Prof. Heber Roberto & Prof. Rafael Scalfi
+              </p>
+            </div>
+
+            <!-- Ações de encerramento -->
+            <div class="flex flex-wrap items-center gap-3">
+              <button type="button" onclick="goToSlide(8)" class="px-5 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow-lg shadow-amber-500/25 transition-all">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+                <span>Ver Bastidores & Vídeos (Tela 09)</span>
+              </button>
+              <button type="button" onclick="openArchiveModal('2026')" class="px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-lg shadow-cyan-600/25 transition-all">
+                <span>Acervo Completo (1.668 fotos)</span>
+              </button>
+              <a href="../index.html#feira" class="px-4 py-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs sm:text-sm font-bold flex items-center gap-2 transition-all">
+                <span>Portal da Feira</span>
+              </a>
+              <button type="button" onclick="goToSlide(0)" class="px-4 py-3 rounded-xl bg-slate-900/70 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-white text-xs font-bold transition-all">
+                Reiniciar
+              </button>
+            </div>
+          </div>
+
+          <!-- Direita: Fotos de celebração e comunidade 2026 -->
+          <div class="lg:col-span-5 space-y-3.5 stagger-2">
+            <div class="photo-tile aspect-[16/10]" onclick="openCuratedLightbox('closing', 0)">
+              <img src="../assets/feira-2026/geral/foto_193.jpg" alt="Turma celebrando na III Feira de Multimídia 2026">
+              <div class="photo-caption"><strong>Terceirão 2026:</strong> protagonismo e celebração coletiva</div>
+            </div>
+            <div class="photo-tile aspect-[16/9]" onclick="openCuratedLightbox('closing', 1)">
+              <img src="../assets/feira-2026/geral/foto_176.jpg" alt="Comunidade escolar reunida na III Feira de Multimídia 2026">
+              <div class="photo-caption">Comunidade, estudantes e futuro em construção — SESI SENAI</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- TELA 09 — BASTIDORES, MONTAGEM & REGISTROS EM VÍDEO (EXTRA) -->
+    <!-- ========================================================== -->
+    <section class="slide" data-slide="8" aria-label="Capítulo 09: Bastidores, montagem e vídeos">
+      <div class="slide-inner space-y-4">
+        <!-- Cabeçalho da Tela 09 -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 stagger-1">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="px-3 py-1 rounded-full bg-amber-950/80 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase tracking-wider">
+                Capítulo 09 • Tela Extra Independente
+              </span>
+              <span class="text-xs font-mono text-slate-400">16 Fotografias • 6 Vídeos Originais</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-extrabold font-heading text-white">
+              Bastidores & Mão na Massa: <span class="text-gradient-gold">o fazer coletivo</span>
+            </h2>
+          </div>
+
+          <!-- Filtro rápido da Tela 09 -->
+          <div class="inline-flex p-1 rounded-xl bg-slate-900/95 border border-slate-800 self-start lg:self-auto">
+            <button type="button" data-extra-view="all" class="extra-view-btn px-3.5 py-2 rounded-lg text-xs font-bold transition-all bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950">
+              Tudo (22)
+            </button>
+            <button type="button" data-extra-view="videos" class="extra-view-btn px-3.5 py-2 rounded-lg text-xs font-bold transition-all text-slate-300 hover:text-white">
+              Vídeos (6)
+            </button>
+            <button type="button" data-extra-view="photos" class="extra-view-btn px-3.5 py-2 rounded-lg text-xs font-bold transition-all text-slate-300 hover:text-white">
+              Fotos (16)
+            </button>
+          </div>
+        </div>
+
+        <!-- Conteúdo principal da Tela 09 -->
+        <div id="extra-layout-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start stagger-2">
+
+          <!-- Painel de Vídeos Locais (6 MP4) -->
+          <div id="extra-videos-panel" class="lg:col-span-5 glass-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <h3 class="text-base font-bold font-heading text-white">Vídeos dos Bastidores & Evento</h3>
+              </div>
+              <span id="extra-video-badge" class="text-[11px] font-mono text-amber-300 bg-amber-950/60 border border-amber-500/30 px-2 py-0.5 rounded-md">
+                Vídeo 01 / 06
+              </span>
+            </div>
+
+            <!-- Player HTML5 Principal -->
+            <div class="relative rounded-2xl overflow-hidden bg-black border border-slate-800 aspect-video flex items-center justify-center">
+              <video
+                id="extra-main-video"
+                class="w-full h-full object-contain bg-black"
+                controls
+                playsinline
+                preload="metadata"
+                src="../assets/registros-extras/video_01.mp4"
+              ></video>
+            </div>
+
+            <div class="flex items-center justify-between text-xs text-slate-300 px-1">
+              <span id="extra-video-title" class="font-semibold text-white">Registro em Vídeo 01 — Bastidores & Vivência</span>
+              <span id="extra-video-size" class="text-[11px] font-mono text-slate-400">MP4</span>
+            </div>
+
+            <!-- Playlist dos 6 vídeos -->
+            <div id="extra-videos-playlist" class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <!-- Renderizado pelo app.js -->
+            </div>
+          </div>
+
+          <!-- Painel de Fotos (16 JPEGs) -->
+          <div id="extra-photos-panel" class="lg:col-span-7 glass-card rounded-3xl p-4 sm:p-5 space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
+                <h3 class="text-base font-bold font-heading text-white">Galeria de Montagem & Bastidores</h3>
+              </div>
+              <span class="text-[11px] font-mono text-slate-400">16 registros • Clique para ampliar</span>
+            </div>
+
+            <div id="extra-photos-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <!-- Renderizado pelo app.js -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BARRA INFERIOR DE NAVEGAÇÃO -->
+  <footer class="h-[56px] px-4 sm:px-6 border-t border-slate-800/80 bg-[#060912]/90 backdrop-blur-xl flex items-center justify-between relative z-30">
+    <!-- Botão Anterior -->
+    <button id="prev-slide-btn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 disabled:opacity-35 disabled:cursor-not-allowed border border-slate-800 text-xs font-bold text-slate-200 flex items-center gap-1.5 transition-all">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg>
+      <span class="hidden sm:inline">Anterior</span>
+    </button>
+
+    <!-- Indicadores de capítulo (dots clicáveis + contador) -->
+    <div class="flex items-center gap-3">
+      <div id="chapter-dots" class="flex items-center gap-1.5">
+        <!-- Renderizado pelo app.js -->
+      </div>
+      <span id="slide-counter" class="text-xs font-mono font-bold text-slate-300 min-w-[46px] text-center">01 / 09</span>
+    </div>
+
+    <!-- Atalhos rápidos + Botão Próximo -->
+    <div class="flex items-center gap-3">
+      <div class="hidden xl:flex items-center gap-1.5 text-[11px] text-slate-500">
+        <span class="kbd">←</span><span class="kbd">→</span> navegar
+        <span class="mx-1">•</span>
+        <span class="kbd">F</span> tela cheia
+        <span class="mx-1">•</span>
+        <span class="kbd">N</span> notas
+      </div>
+      <button id="next-slide-btn" type="button" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 disabled:opacity-35 disabled:cursor-not-allowed text-xs font-bold text-white flex items-center gap-1.5 shadow-md shadow-indigo-600/25 transition-all">
+        <span class="hidden sm:inline">Próximo</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+    </div>
+  </footer>
+
+  <!-- PAINEL FLUTUANTE DE NOTAS DO APRESENTADOR (Toggle N) -->
+  <aside id="presenter-notes-panel" class="hidden fixed bottom-[68px] right-4 sm:right-6 z-40 w-[calc(100vw-32px)] max-w-md glass-card-strong rounded-2xl p-4 border border-purple-500/40 shadow-2xl">
+    <div class="flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-slate-800">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+        <span class="text-xs font-bold uppercase tracking-wider text-purple-300">Roteiro de Fala</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="notes-duration" class="text-[11px] font-mono text-cyan-300">1,5 min</span>
+        <button type="button" onclick="toggleNotes()" class="text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <p id="notes-body" class="text-xs sm:text-sm text-slate-200 leading-relaxed select-text"></p>
+  </aside>
+
+  <!-- MODAL: MENU DE CAPÍTULOS (ROTEIRO 18 MIN) -->
+  <div id="menu-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md items-center justify-center p-4">
+    <div class="glass-card-strong rounded-3xl w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden border border-slate-700/80">
+      <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Roteiro Definitivo • 18 minutos</span>
+          <h3 class="text-xl font-bold font-heading text-white">Menu de Capítulos</h3>
+        </div>
+        <button type="button" onclick="closeMenuModal()" class="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="menu-chapters-list" class="p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Renderizado pelo app.js -->
+      </div>
+      <div class="px-6 py-3.5 border-t border-slate-800 bg-slate-900/60 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+        <span>Atalhos: teclas <span class="kbd">1</span>–<span class="kbd">9</span> para saltar direto • <span class="kbd">F</span> tela cheia • <span class="kbd">G</span> acervo</span>
+        <span class="font-mono text-cyan-300 font-bold">Roteiro base: 18 min + Tela Extra</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ACERVO COMPLETO DAS 3 EDIÇÕES (1.668 FOTOS) -->
+  <div id="archive-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md items-center justify-center p-3 sm:p-5">
+    <div class="glass-card-strong rounded-3xl w-full max-w-6xl h-[90vh] flex flex-col overflow-hidden border border-slate-700/80">
+      <div class="px-5 sm:px-6 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Acervo Oficial • Portal Técnico em Multimídia</span>
+          <h3 class="text-lg sm:text-xl font-bold font-heading text-white">Galerias Originais das Três Edições</h3>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div class="inline-flex p-1 rounded-xl bg-slate-900 border border-slate-800">
+            <button type="button" data-archive-year="2024" class="archive-year-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all">2024 (152)</button>
+            <button type="button" data-archive-year="2025" class="archive-year-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all">2025 (133)</button>
+            <button type="button" data-archive-year="2026" class="archive-year-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all">2026 (1.383)</button>
+          </div>
+          <button type="button" onclick="closeArchiveModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sub-filtros de câmera (visível em 2026) -->
+      <div id="archive-subfilters" class="hidden px-5 sm:px-6 py-3 border-b border-slate-800/80 bg-slate-900/50 flex flex-wrap items-center gap-2">
+      </div>
+
+      <!-- Info + Grid -->
+      <div class="px-5 sm:px-6 py-2.5 bg-slate-900/30 flex items-center justify-between text-xs text-slate-400 border-b border-slate-800/60">
+        <span id="archive-counter">Exibindo fotos</span>
+        <span>Clique em qualquer registro para ampliar</span>
+      </div>
+
+      <div id="archive-scroll-body" class="p-5 overflow-y-auto flex-1">
+        <div id="archive-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+        </div>
+        <div id="archive-load-more-wrap" class="mt-6 flex justify-center">
+          <button id="archive-load-more-btn" type="button" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs font-bold shadow-md transition-all">
+            Carregar mais fotos
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: VÍDEOS DA II FEIRA 2025 -->
+  <div id="videos-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md items-center justify-center p-4">
+    <div class="glass-card-strong rounded-3xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden border border-slate-700/80">
+      <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">II Feira de Games • 28/11/2025</span>
+          <h3 class="text-xl font-bold font-heading text-white">Cobertura Oficial em Vídeo</h3>
+        </div>
+        <button type="button" onclick="closeVideosModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4">
+        <div id="videos-player-box" class="aspect-video w-full rounded-2xl overflow-hidden bg-slate-950 border border-slate-800"></div>
+        <div id="videos-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: INDICADORES COMPLEMENTARES PARA RELATÓRIO PEDAGÓGICO (SEÇÃO 4 DO ROTEIRO) -->
+  <div id="metrics-modal" class="hidden fixed inset-0 z-50 bg-slate-950/88 backdrop-blur-md items-center justify-center p-4">
+    <div class="glass-card-strong rounded-3xl w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden border border-slate-700/80">
+      <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Governança de Dados • Sem Estimativas</span>
+          <h3 class="text-xl font-bold font-heading text-white">Indicadores para Enriquecer o Relatório Pedagógico</h3>
+        </div>
+        <button type="button" onclick="closeMetricsModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-6 overflow-y-auto space-y-4">
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Para preservar rigor institucional, esta apresentação exibe apenas dados comprovados no portal. Os indicadores abaixo estão mapeados para futura consolidação pela equipe pedagógica com registros oficiais da escola:
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+            <div class="font-bold text-white text-sm">Número de alunos por edição</div>
+            <div class="text-cyan-300 mt-0.5">Por que importa: demonstrar alcance</div>
+            <div class="text-slate-500 mt-1.5 font-mono">Status: aguardando registro oficial</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+            <div class="font-bold text-white text-sm">Quantidade de jogos apresentados</div>
+            <div class="text-cyan-300 mt-0.5">Por que importa: demonstrar produção</div>
+            <div class="text-slate-400 mt-1.5 font-mono">Portal: 16 grupos (2025) • 9 jogos (2026)</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+            <div class="font-bold text-white text-sm">Número de equipes</div>
+            <div class="text-cyan-300 mt-0.5">Por que importa: demonstrar organização</div>
+            <div class="text-slate-500 mt-1.5 font-mono">Status: consolidar histórico 2024–2026</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+            <div class="font-bold text-white text-sm">Público visitante</div>
+            <div class="text-cyan-300 mt-0.5">Por que importa: demonstrar participação</div>
+            <div class="text-slate-500 mt-1.5 font-mono">Status: aguardando registro oficial</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+            <div class="font-bold text-white text-sm">Professores envolvidos</div>
+            <div class="text-cyan-300 mt-0.5">Por que importa: demonstrar integração</div>
+            <div class="text-slate-400 mt-1.5 font-mono">Supervisão registrada: Prof. Heber & Prof. Scalfi</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800">
+            <div class="font-bold text-white text-sm">Componentes curriculares envolvidos</div>
+            <div class="text-cyan-300 mt-0.5">Por que importa: demonstrar interdisciplinaridade</div>
+            <div class="text-slate-500 mt-1.5 font-mono">Status: mapear matriz curricular integrada</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX DE ALTA RESOLUÇÃO -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-[60] bg-black/95 backdrop-blur-md items-center justify-center p-4">
+    <button type="button" onclick="closeLightbox()" title="Fechar (Esc)" class="absolute top-4 right-4 p-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-white border border-slate-700 z-10">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+
+    <button type="button" onclick="prevLightbox()" title="Foto anterior" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-slate-900/85 hover:bg-cyan-600 text-white border border-slate-700 transition-colors z-10">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+
+    <figure class="max-w-5xl max-h-[88vh] flex flex-col items-center gap-3">
+      <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[76vh] object-contain rounded-2xl border border-slate-800 shadow-2xl">
+      <figcaption class="text-center space-y-1 px-4">
+        <div id="lightbox-caption" class="text-sm font-semibold text-white"></div>
+        <div id="lightbox-counter" class="text-xs font-mono text-cyan-300"></div>
+      </figcaption>
+    </figure>
+
+    <button type="button" onclick="nextLightbox()" title="Próxima foto" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-slate-900/85 hover:bg-cyan-600 text-white border border-slate-700 transition-colors z-10">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
