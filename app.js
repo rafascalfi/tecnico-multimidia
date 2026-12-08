@@ -392,6 +392,34 @@ const PHOTOS_2025 = Array.from({ length: 133 }, (_, i) => {
   return `assets/feira-2025/foto_${num}.jpg`;
 });
 
+// Photos of Feira 2026 (1.383 optimized photos across Álbum Principal + Câmeras 1 a 7)
+const FEIRA_2026_ALBUMS = [
+  { slug: "geral", label: "Álbum Principal", count: 193 },
+  { slug: "camera-1", label: "Câmera 1", count: 64 },
+  { slug: "camera-2", label: "Câmera 2", count: 83 },
+  { slug: "camera-3", label: "Câmera 3", count: 254 },
+  { slug: "camera-4", label: "Câmera 4", count: 364 },
+  { slug: "camera-5", label: "Câmera 5", count: 217 },
+  { slug: "camera-6", label: "Câmera 6", count: 127 },
+  { slug: "camera-7", label: "Câmera 7", count: 81 }
+];
+
+const PHOTOS_2026 = FEIRA_2026_ALBUMS.flatMap(album =>
+  Array.from({ length: album.count }, (_, i) => {
+    const num = String(i + 1).padStart(3, '0');
+    return {
+      src: `assets/feira-2026/${album.slug}/foto_${num}.jpg`,
+      album: album.slug,
+      label: album.label
+    };
+  })
+);
+
+const FEIRA_2026_PAGE_SIZE = 40;
+let activeAlbum2026 = "all";
+let activePhotos2026 = PHOTOS_2026;
+let visibleCount2026 = 0;
+
 // Lightbox state
 let currentGallery = [];
 let currentPhotoIndex = 0;
@@ -401,6 +429,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderProjects(PROJECT_GROUPS);
   renderAudiovisualVideos();
   renderFeiraVideos();
+  initFeira2026Gallery();
   renderPhotos("gallery-2025", PHOTOS_2025, "II Feira de Games 2025");
   renderPhotos("gallery-2024", PHOTOS_2024, "I Feira de Games 2024");
   setupFilters();
@@ -694,6 +723,154 @@ function renderFeiraVideos() {
   `).join('');
 }
 
+// Render Photo Gallery for Feira 2026 with Album Filters & Pagination
+function initFeira2026Gallery() {
+  const filtersContainer = document.getElementById("feira-2026-filters");
+  const loadMoreBtn = document.getElementById("feira-2026-load-more");
+  const loadAllBtn = document.getElementById("feira-2026-load-all");
+
+  if (!filtersContainer || !document.getElementById("gallery-2026")) return;
+
+  const filterItems = [
+    { slug: "all", label: "Todas", count: PHOTOS_2026.length },
+    ...FEIRA_2026_ALBUMS
+  ];
+
+  filtersContainer.innerHTML = filterItems.map(item => `
+    <button
+      type="button"
+      data-album="${item.slug}"
+      class="feira-2026-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5 ${
+        item.slug === "all"
+          ? "bg-purple-600 text-white border-purple-400 shadow-md shadow-purple-600/30"
+          : "bg-slate-900/70 text-slate-300 border-slate-800 hover:border-purple-500/40 hover:text-white"
+      }"
+    >
+      <span>${item.label}</span>
+      <span class="text-[10px] px-1.5 py-0.5 rounded-md ${
+        item.slug === "all" ? "bg-white/20 text-white" : "bg-slate-800 text-slate-400"
+      }">${item.count}</span>
+    </button>
+  `).join('');
+
+  filtersContainer.querySelectorAll(".feira-2026-filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const slug = btn.getAttribute("data-album");
+      selectFeira2026Album(slug);
+    });
+  });
+
+  if (loadMoreBtn) {
+    loadMoreBtn.addEventListener("click", () => {
+      renderMoreFeira2026Photos(FEIRA_2026_PAGE_SIZE);
+    });
+  }
+
+  if (loadAllBtn) {
+    loadAllBtn.addEventListener("click", () => {
+      renderMoreFeira2026Photos(activePhotos2026.length - visibleCount2026);
+    });
+  }
+
+  selectFeira2026Album("all");
+}
+
+function selectFeira2026Album(slug) {
+  activeAlbum2026 = slug;
+  activePhotos2026 = slug === "all"
+    ? PHOTOS_2026
+    : PHOTOS_2026.filter(p => p.album === slug);
+  visibleCount2026 = 0;
+
+  const container = document.getElementById("gallery-2026");
+  if (container) container.innerHTML = "";
+
+  // Update active button state
+  document.querySelectorAll(".feira-2026-filter-btn").forEach(btn => {
+    const isSelected = btn.getAttribute("data-album") === slug;
+    const badge = btn.querySelector("span:last-child");
+    if (isSelected) {
+      btn.className = "feira-2026-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5 bg-purple-600 text-white border-purple-400 shadow-md shadow-purple-600/30";
+      if (badge) badge.className = "text-[10px] px-1.5 py-0.5 rounded-md bg-white/20 text-white";
+    } else {
+      btn.className = "feira-2026-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all flex items-center gap-1.5 bg-slate-900/70 text-slate-300 border-slate-800 hover:border-purple-500/40 hover:text-white";
+      if (badge) badge.className = "text-[10px] px-1.5 py-0.5 rounded-md bg-slate-800 text-slate-400";
+    }
+  });
+
+  const badgeEl = document.getElementById("feira-2026-album-badge");
+  if (badgeEl) {
+    const found = FEIRA_2026_ALBUMS.find(a => a.slug === slug);
+    badgeEl.innerText = found ? found.label : "Todas as Fotos";
+  }
+
+  renderMoreFeira2026Photos(FEIRA_2026_PAGE_SIZE);
+}
+
+function renderMoreFeira2026Photos(batchSize) {
+  const container = document.getElementById("gallery-2026");
+  const counterEl = document.getElementById("feira-2026-counter");
+  const paginationEl = document.getElementById("feira-2026-pagination");
+  const loadMoreBtn = document.getElementById("feira-2026-load-more");
+  const loadAllBtn = document.getElementById("feira-2026-load-all");
+  if (!container) return;
+
+  const start = visibleCount2026;
+  const end = Math.min(start + Math.max(0, batchSize), activePhotos2026.length);
+  const slice = activePhotos2026.slice(start, end);
+
+  const html = slice.map((item, offset) => {
+    const index = start + offset;
+    return `
+      <div class="group relative aspect-video sm:aspect-square bg-slate-900 rounded-xl overflow-hidden border border-slate-800/80 hover:border-purple-500/50 cursor-pointer card-hover-lift" onclick="openLightbox('gallery-2026', ${index})">
+        <img
+          src="${item.src}"
+          alt="III Feira de Games 2026 - ${item.label} - Foto ${index + 1}"
+          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          loading="lazy"
+        />
+        <span class="absolute top-2 left-2 text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-950/75 text-slate-200 border border-slate-700/60 backdrop-blur-sm">
+          ${item.label}
+        </span>
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-2.5">
+          <span class="text-[11px] font-medium text-white flex items-center gap-1">
+            <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+            </svg>
+            Ampliar Foto
+          </span>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  container.insertAdjacentHTML("beforeend", html);
+  visibleCount2026 = end;
+
+  if (counterEl) {
+    counterEl.innerText = `Exibindo ${visibleCount2026} de ${activePhotos2026.length} fotos`;
+  }
+
+  const remaining = activePhotos2026.length - visibleCount2026;
+  if (paginationEl) {
+    if (remaining <= 0) {
+      paginationEl.classList.add("hidden");
+    } else {
+      paginationEl.classList.remove("hidden");
+      if (loadMoreBtn) {
+        const nextCount = Math.min(FEIRA_2026_PAGE_SIZE, remaining);
+        const span = loadMoreBtn.querySelector("span");
+        if (span) span.innerText = `Ver mais ${nextCount} fotos (${remaining} restantes)`;
+      }
+      if (loadAllBtn) {
+        loadAllBtn.innerText = activeAlbum2026 === "all"
+          ? `Mostrar todas (${activePhotos2026.length})`
+          : `Mostrar todas deste álbum (${activePhotos2026.length})`;
+      }
+    }
+  }
+}
+
 // Render Photo Galleries for Feira 2024 and 2025
 function renderPhotos(containerId, photosList, galleryTitle) {
   const container = document.getElementById(containerId);
@@ -721,7 +898,9 @@ function renderPhotos(containerId, photosList, galleryTitle) {
 
 // Lightbox Logic
 function openLightbox(galleryType, index) {
-  if (galleryType === 'gallery-2025') {
+  if (galleryType === 'gallery-2026') {
+    currentGallery = activePhotos2026;
+  } else if (galleryType === 'gallery-2025') {
     currentGallery = PHOTOS_2025;
   } else {
     currentGallery = PHOTOS_2024;
@@ -743,9 +922,13 @@ function updateLightboxImage() {
   const counterEl = document.getElementById("lightbox-counter");
   if (!imgEl || currentGallery.length === 0) return;
 
-  imgEl.src = currentGallery[currentPhotoIndex];
+  const entry = currentGallery[currentPhotoIndex];
+  const src = typeof entry === "string" ? entry : entry.src;
+  const albumLabel = typeof entry === "string" ? "" : `${entry.label} • `;
+
+  imgEl.src = src;
   if (counterEl) {
-    counterEl.innerText = `Foto ${currentPhotoIndex + 1} de ${currentGallery.length}`;
+    counterEl.innerText = `${albumLabel}Foto ${currentPhotoIndex + 1} de ${currentGallery.length}`;
   }
 }
 
