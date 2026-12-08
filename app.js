@@ -425,7 +425,7 @@ let currentGallery = [];
 let currentPhotoIndex = 0;
 
 // DOM Elements Initialization
-document.addEventListener("DOMContentLoaded", () => {
+function initApp() {
   renderProjects(PROJECT_GROUPS);
   renderAudiovisualVideos();
   renderFeiraVideos();
@@ -440,7 +440,13 @@ document.addEventListener("DOMContentLoaded", () => {
   setupCountdown();
   setupModals();
   setupLightboxKeyboard();
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initApp);
+} else {
+  initApp();
+}
 
 // Render Projects List with Real Banners & Play Links
 function renderProjects(projects) {
