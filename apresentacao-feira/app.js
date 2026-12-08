@@ -299,9 +299,20 @@ function initPresentation() {
   setupModalBackdrops();
 
   // Ler hash inicial (#capitulo-01 .. #capitulo-10)
-  const hashMatch = window.location.hash.match(/capitulo-0?(10|[1-9])/i);
-  const startIdx = hashMatch ? parseInt(hashMatch[1], 10) - 1 : 0;
-  goToSlide(startIdx, true);
+  const syncSlideFromHash = () => {
+    const hashMatch = window.location.hash.match(/capitulo-0?(10|[1-9])/i);
+    if (hashMatch) {
+      goToSlide(parseInt(hashMatch[1], 10) - 1, true);
+      return true;
+    }
+    return false;
+  };
+
+  if (!syncSlideFromHash()) {
+    goToSlide(0, true);
+  }
+
+  window.addEventListener("hashchange", syncSlideFromHash);
 }
 
 if (document.readyState === "loading") {
