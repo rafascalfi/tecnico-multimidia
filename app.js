@@ -831,7 +831,7 @@ function renderMoreFeira2026Photos(batchSize) {
       <div class="group relative aspect-video sm:aspect-square bg-slate-900 rounded-xl overflow-hidden border border-slate-800/80 hover:border-purple-500/50 cursor-pointer card-hover-lift" onclick="openLightbox('gallery-2026', ${index})">
         <img
           src="${item.src}"
-          alt="III Feira de Games 2026 - ${item.label} - Foto ${index + 1}"
+          alt="I Feira de Multimídia 2026 - ${item.label} - Foto ${index + 1}"
           class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
           loading="lazy"
         />
